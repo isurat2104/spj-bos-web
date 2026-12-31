@@ -291,7 +291,7 @@
 
       bkuData.forEach((row, idx) => {
         const nom = Number(row.nominal) || 0;
-        const isMasuk = row.jenis === 'Penerimaan';
+        const isMasuk = String(row.jenis || row['jenis (Penerimaan/Pengeluaran)'] || '').trim().toLowerCase() === 'penerimaan';
         if (isMasuk) { saldo += nom; totalMasuk += nom; }
         else { saldo -= nom; totalKeluar += nom; }
 
