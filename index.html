@@ -143,9 +143,20 @@
   <div id="appView" class="hidden min-h-screen flex no-print">
     <!-- Sidebar -->
     <aside class="w-60 bg-white border-r border-slate-200 flex flex-col">
-      <div class="p-5 border-b border-slate-200">
-        <h2 class="font-bold text-lg text-emerald-700">SPJ BOS Web</h2>
-        <p id="userBadge" class="text-xs text-slate-500 mt-1">-</p>
+      <div class="p-5 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-lg shadow-sm">
+          B
+        </div>
+        <div>
+          <h2 class="font-bold text-sm text-slate-900 leading-tight">SPJ BOS<span class="text-emerald-600">.</span></h2>
+          <p class="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">Sistem Informasi</p>
+        </div>
+      </div>
+      <div class="px-5 pb-2">
+        <p id="userBadge" class="text-xs text-slate-500 truncate">-</p>
+      </div>
+      <div class="px-5 pt-2 pb-1">
+        <p class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">Menu Utama</p>
       </div>
       <nav class="flex-1 p-3 space-y-1 text-sm">
         <button onclick="showTab('dashboard')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Dashboard</button>
@@ -169,89 +180,113 @@
       </div>
 
       <!-- TAB: DASHBOARD -->
-      <section id="tab-dashboard" class="tab-content space-y-6">
-        <h1 class="text-2xl font-bold">Dashboard Ringkasan</h1>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <!-- Kartu Saldo -->
-          <div class="stat-card rounded-2xl p-5 text-white bg-gradient-to-br from-emerald-500 to-teal-600 shadow-sm">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-medium uppercase tracking-wider text-emerald-100">Sisa Saldo Saat Ini</span>
-              <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg">💰</span>
+        <section id="tab-dashboard" class="tab-content space-y-6">
+          <!-- Header Sapaan -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold tracking-wider text-emerald-600 uppercase">Tahun Anggaran 2027</p>
+              <h1 class="text-2xl font-bold text-slate-900 mt-0.5">Selamat datang 👋</h1>
+              <p id="dashNamaSekolah" class="text-sm text-slate-500 mt-0.5">Ringkasan administrasi dana BOS</p>
             </div>
-            <p id="kpiSaldo" class="text-2xl font-bold tracking-tight">Rp 0</p>
-            <p class="text-xs text-emerald-100 mt-2">Real-time dari Buku Kas Umum</p>
+            <span class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              ARKAS · RKAM
+            </span>
           </div>
 
-          <!-- Kartu Penerimaan -->
-          <div class="stat-card rounded-2xl p-5 bg-white border border-emerald-100 shadow-sm">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Penerimaan</span>
-              <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">📈</span>
+          <!-- Baris 1: 4 Kartu Utama -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="stat-card bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="flex items-start justify-between">
+                <p class="text-xs font-medium text-slate-500">Total Penerimaan</p>
+                <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base">💰</span>
+              </div>
+              <p id="kpiMasuk" class="text-xl font-bold text-slate-900 mt-3 tracking-tight">Rp 0</p>
             </div>
-            <p id="kpiMasuk" class="text-2xl font-bold text-emerald-600 tracking-tight">Rp 0</p>
-            <p class="text-xs text-slate-400 mt-2">Dana masuk periode berjalan</p>
+
+            <div class="stat-card bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="flex items-start justify-between">
+                <p class="text-xs font-medium text-slate-500">Realisasi Belanja</p>
+                <span class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base">🛍️</span>
+              </div>
+              <p id="kpiKeluar" class="text-xl font-bold text-slate-900 mt-3 tracking-tight">Rp 0</p>
+            </div>
+
+            <div class="stat-card bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="flex items-start justify-between">
+                <p class="text-xs font-medium text-slate-500">Sisa Saldo Saat Ini</p>
+                <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base">📊</span>
+              </div>
+              <p id="kpiSaldo" class="text-xl font-bold text-slate-900 mt-3 tracking-tight">Rp 0</p>
+            </div>
+
+            <div class="stat-card bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="flex items-start justify-between">
+                <p class="text-xs font-medium text-slate-500">Dana Diterima</p>
+                <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base">🏛️</span>
+              </div>
+              <p id="kpiDanaDiterima" class="text-xl font-bold text-slate-900 mt-3 tracking-tight">Rp 0</p>
+            </div>
           </div>
 
-          <!-- Kartu Pengeluaran -->
-          <div class="stat-card rounded-2xl p-5 bg-white border border-rose-100 shadow-sm">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Pengeluaran</span>
-              <span class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg">📉</span>
+          <!-- Baris 2: 4 Kartu Ringkasan Kecil -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+              <p class="text-xs text-slate-500">Pagu Tahap 1</p>
+              <p id="kpiTahap1" class="text-base font-bold text-slate-800 mt-1">Rp 0</p>
             </div>
-            <p id="kpiKeluar" class="text-2xl font-bold text-rose-600 tracking-tight">Rp 0</p>
-            <p class="text-xs text-slate-400 mt-2">Belanja & realisasi SPJ</p>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+              <p class="text-xs text-slate-500">Pagu Tahap 2</p>
+              <p id="kpiTahap2" class="text-base font-bold text-slate-800 mt-1">Rp 0</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+              <p class="text-xs text-slate-500">Saldo Tunai</p>
+              <p id="kpiTunai" class="text-base font-bold text-rose-600 mt-1">Rp 0</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+              <p class="text-xs text-slate-500">Saldo Bank</p>
+              <p id="kpiBank" class="text-base font-bold text-emerald-600 mt-1">Rp 0</p>
+            </div>
           </div>
-        </div>
-      </section>
 
-      <!-- TAB: INPUT TRANSAKSI -->
-      <section id="tab-input" class="tab-content hidden space-y-6">
-        <h1 class="text-2xl font-bold">Input Transaksi Baru</h1>
-        <form id="trxForm" class="bg-white p-6 rounded-xl border border-slate-200 max-w-2xl space-y-4">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-sm font-medium mb-1">Tanggal</label>
-              <input type="date" id="trxTanggal" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          <!-- Baris 3: Serapan per Kategori & Transaksi Terbaru -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Kiri (2 kolom): Progress Bar Serapan -->
+            <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-bold text-slate-800">Serapan per kategori kegiatan</h2>
+                <span id="serapanTotalPct" class="text-xs font-medium text-slate-400">0% total</span>
+              </div>
+              <div id="serapanList" class="space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="font-semibold text-slate-700">Standar Pengelolaan</span>
+                    <span class="text-slate-500">0% · Rp 0</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-emerald-500 rounded-full" style="width: 0%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="font-semibold text-slate-700">Standar Proses</span>
+                    <span class="text-slate-500">0% · Rp 0</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-emerald-500 rounded-full" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div>
-              <label class="block text-sm font-medium mb-1">No. Bukti BKU</label>
-              <input type="text" id="trxNoBukti" required placeholder="001/BOS/I/2027" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium mb-1">Jenis Transaksi</label>
-              <select id="trxJenis" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-                <option value="Pengeluaran">Pengeluaran</option>
-                <option value="Penerimaan">Penerimaan</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-sm font-medium mb-1">Metode Bayar</label>
-              <select id="trxMetode" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-                <option value="Tunai">Tunai (Kas)</option>
-                <option value="Bank">Non-Tunai (Bank)</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <label class="block text-sm font-medium mb-1">Uraian Transaksi</label>
-            <textarea id="trxUraian" required rows="2" placeholder="Contoh: Pembelian ATK keperluan ASAS" class="w-full px-3 py-2 border border-slate-300 rounded-lg"></textarea>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-sm font-medium mb-1">Nominal (Rp)</label>
-              <input type="number" id="trxNominal" required min="0" placeholder="1500000" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium mb-1">Penerima / Toko / Penyedia</label>
-              <input type="text" id="trxPenerima" required placeholder="Toko Berkah ATK" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+
+            <!-- Kanan (1 kolom): Transaksi Terbaru -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+              <h2 class="text-sm font-bold text-slate-800">Transaksi terbaru</h2>
+              <div id="recentTrxList" class="divide-y divide-slate-100 text-xs">
+                <p class="text-slate-400 py-2">Memuat transaksi terbaru...</p>
+              </div>
             </div>
           </div>
-          <div id="trxMsg" class="hidden text-sm p-3 rounded-lg"></div>
-          <button type="submit" id="btnSimpanTrx" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-lg">
-            Simpan ke BKU
-          </button>
-        </form>
-      </section>
+        </section>
 
       <!-- TAB: BKU -->
       <section id="tab-bku" class="tab-content hidden space-y-4">
