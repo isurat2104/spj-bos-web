@@ -69,7 +69,10 @@
       <nav class="flex-1 p-3 space-y-1 text-sm">
         <button onclick="showTab('dashboard')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Dashboard</button>
         <button onclick="showTab('input')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Input Transaksi</button>
-        <button onclick="showTab('bku')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Buku Kas Umum (BKU)</button>
+        <button onclick="showTab('bku')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Buku Kas Umum (BKU)</b
+         <button onclick="showTab('kasTunai')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Buku Kas Tunai</button>
+        <button onclick="showTab('bank')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Buku Pembantu Bank</button>
+        <button onclick="showTab('pajak')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Buku Pembantu Pajak</button>                                                                                                                                                          utton>
       </nav>
       <div class="p-3 border-t border-slate-200">
         <button onclick="logout()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50">Keluar</button>
@@ -173,6 +176,64 @@
           </table>
         </div>
       </section>
+      <!-- BUKU KAS TUNAI -->
+        <section id="kasTunaiView" class="hidden">
+          <h2 class="text-xl font-bold mb-4">Buku Kas Tunai</h2>
+          <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 text-slate-600 border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3">Tanggal</th>
+                  <th class="px-4 py-3">No. Bukti</th>
+                  <th class="px-4 py-3">Uraian</th>
+                  <th class="px-4 py-3 text-right">Debit (Masuk)</th>
+                  <th class="px-4 py-3 text-right">Kredit (Keluar)</th>
+                  <th class="px-4 py-3 text-right">Saldo Tunai</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyKasTunai" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- BUKU PEMBANTU BANK -->
+        <section id="bankView" class="hidden">
+          <h2 class="text-xl font-bold mb-4">Buku Pembantu Bank</h2>
+          <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 text-slate-600 border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3">Tanggal</th>
+                  <th class="px-4 py-3">No. Bukti</th>
+                  <th class="px-4 py-3">Uraian</th>
+                  <th class="px-4 py-3 text-right">Debit (Masuk)</th>
+                  <th class="px-4 py-3 text-right">Kredit (Keluar)</th>
+                  <th class="px-4 py-3 text-right">Saldo Bank</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyBank" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- BUKU PEMBANTU PAJAK -->
+        <section id="pajakView" class="hidden">
+          <h2 class="text-xl font-bold mb-4">Buku Pembantu Pajak</h2>
+          <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 text-slate-600 border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3">Tanggal</th>
+                  <th class="px-4 py-3">No. Bukti</th>
+                  <th class="px-4 py-3">Uraian Transaksi</th>
+                  <th class="px-4 py-3 text-center">Jenis Pajak</th>
+                  <th class="px-4 py-3 text-right">Nilai Pajak</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyPajak" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </section>
     </main>
   </div>
 
@@ -314,7 +375,7 @@
     function showTab(tab) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.getElementById('tab-' + tab).classList.remove('hidden');
-      if (tab === 'bku' || tab === 'dashboard') loadBKU();
+      if (['bku', 'dashboard', 'kasTunai', 'bank', 'pajak'].includes(tab)) loadBKU();
     }
 
     // LOAD BKU & DASHBOARD
@@ -359,6 +420,86 @@
       document.getElementById('kpiMasuk').innerText = formatRp(totalMasuk);
       document.getElementById('kpiKeluar').innerText = formatRp(totalKeluar);
       document.getElementById('kpiSaldo').innerText = formatRp(saldo);
+      renderBukuPembantu();
+      
+    }
+    function renderBukuPembantu() {
+      const tbodyTunai = document.getElementById('tbodyKasTunai');
+      const tbodyBank = document.getElementById('tbodyBank');
+      const tbodyPajak = document.getElementById('tbodyPajak');
+      if (!tbodyTunai || !tbodyBank || !tbodyPajak) return;
+
+      tbodyTunai.innerHTML = '';
+      tbodyBank.innerHTML = '';
+      tbodyPajak.innerHTML = '';
+
+      let saldoTunai = 0;
+      let saldoBank = 0;
+      let totalPajak = 0;
+
+      bkuData.forEach((row) => {
+        const tgl = String(row.tanggal || '').slice(0, 10);
+        const noBukti = row.no_bukti_bku || '-';
+        const uraian = row.uraian || '-';
+        const nom = Number(row.nominal) || 0;
+        const isMasuk = String(row.jenis || '').trim().toLowerCase() === 'penerimaan';
+        const metode = String(row.metode || '').trim().toLowerCase();
+
+        // 1. Filter Kas Tunai
+        if (metode === 'tunai') {
+          saldoTunai += isMasuk ? nom : -nom;
+          tbodyTunai.innerHTML += `
+            <tr>
+              <td class="px-4 py-3">${tgl}</td>
+              <td class="px-4 py-3 font-medium">${noBukti}</td>
+              <td class="px-4 py-3">${uraian}</td>
+              <td class="px-4 py-3 text-right text-emerald-700">${isMasuk ? formatRp(nom) : '-'}</td>
+              <td class="px-4 py-3 text-right text-red-700">${!isMasuk ? formatRp(nom) : '-'}</td>
+              <td class="px-4 py-3 text-right font-semibold">${formatRp(saldoTunai)}</td>
+            </tr>`;
+        }
+
+        // 2. Filter Bank / Transfer
+        if (metode === 'bank' || metode === 'transfer') {
+          saldoBank += isMasuk ? nom : -nom;
+          tbodyBank.innerHTML += `
+            <tr>
+              <td class="px-4 py-3">${tgl}</td>
+              <td class="px-4 py-3 font-medium">${noBukti}</td>
+              <td class="px-4 py-3">${uraian}</td>
+              <td class="px-4 py-3 text-right text-emerald-700">${isMasuk ? formatRp(nom) : '-'}</td>
+              <td class="px-4 py-3 text-right text-red-700">${!isMasuk ? formatRp(nom) : '-'}</td>
+              <td class="px-4 py-3 text-right font-semibold">${formatRp(saldoBank)}</td>
+            </tr>`;
+        }
+
+        // 3. Filter Pajak
+        const jnsPajak = String(row.jenis_pajak || '').trim();
+        const nomPajak = Number(row.nominal_pajak) || 0;
+        if ((jnsPajak && jnsPajak !== '-') || nomPajak > 0) {
+          totalPajak += nomPajak;
+          tbodyPajak.innerHTML += `
+            <tr>
+              <td class="px-4 py-3">${tgl}</td>
+              <td class="px-4 py-3 font-medium">${noBukti}</td>
+              <td class="px-4 py-3">${uraian}</td>
+              <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-medium">${jnsPajak || 'Pajak'}</span></td>
+              <td class="px-4 py-3 text-right font-semibold">${formatRp(nomPajak)}</td>
+            </tr>`;
+        }
+      });
+
+      if (!tbodyTunai.innerHTML) tbodyTunai.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada transaksi Tunai.</td></tr>';
+      if (!tbodyBank.innerHTML) tbodyBank.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada transaksi Bank.</td></tr>';
+      if (!tbodyPajak.innerHTML) {
+        tbodyPajak.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">Belum ada transaksi berpajak.</td></tr>';
+      } else {
+        tbodyPajak.innerHTML += `
+          <tr class="bg-slate-50 font-bold">
+            <td colspan="4" class="px-4 py-3 text-right">TOTAL PAJAK</td>
+            <td class="px-4 py-3 text-right">${formatRp(totalPajak)}</td>
+          </tr>`;
+      }
     }
 
     // SIMPAN TRANSAKSI
