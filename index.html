@@ -224,6 +224,10 @@
           <option value="nota">2. Nota Pesanan / Surat Pesanan (SP)</option>
           <option value="invoice">3. Invoice / Faktur Penjualan</option>
           <option value="bast">4. Berita Acara Serah Terima (BAST)</option>
+          <option value="bap">5. Berita Acara Pemeriksaan (BAP)</option>
+          <option value="honor">6. Daftar Penerimaan Honor (Model A2)</option>
+          <option value="sppd">7. Surat Tugas & Tanda Terima SPPD</option>
+          <option value="dokumentasi">8. Dokumentasi Kegiatan (Foto SPJ)</option>
         </select>
       </div>
       <div class="flex items-center gap-2">
@@ -685,6 +689,191 @@ function renderSPJDoc() {
         <div>
           <p>Yang Menerima,</p>
           <p class="font-semibold">PIHAK KEDUA (Kepala ${lembaga})</p>
+          <div class="h-16"></div>
+          <p class="font-bold underline">${kepsek}</p>
+          <p>${nipKepsek}</p>
+        </div>
+      </div>
+    `;
+  } else if (tipe === 'bap') {
+    area.innerHTML = `
+      ${kopSuratHTML()}
+      <div class="text-center mb-5">
+        <div class="font-bold text-base underline">BERITA ACARA PEMERIKSAAN BARANG / JASA (BAP)</div>
+        <div class="text-xs">Nomor: ${noBukti}/BAP</div>
+      </div>
+      <p class="mb-3">Pada hari ini, tanggal <strong>${tgl}</strong>, telah dilakukan pemeriksaan terhadap hasil pengadaan barang/jasa dari <strong>${penerima}</strong> (${alamatToko}) untuk keperluan <strong>${lembaga}</strong> dengan rincian sebagai berikut:</p>
+      <table class="w-full border-collapse border border-black text-sm mb-4">
+        <thead>
+          <tr class="bg-slate-100">
+            <th class="border border-black p-2 w-10">No</th>
+            <th class="border border-black p-2 text-left">Uraian Barang / Jasa</th>
+            <th class="border border-black p-2 w-24 text-center">Jumlah</th>
+            <th class="border border-black p-2 w-32 text-center">Hasil Cek</th>
+            <th class="border border-black p-2 w-36 text-right">Nilai</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-black p-2 text-center">1</td>
+            <td class="border border-black p-2">${uraian}</td>
+            <td class="border border-black p-2 text-center">1 Paket</td>
+            <td class="border border-black p-2 text-center">Sesuai / Baik</td>
+            <td class="border border-black p-2 text-right">${formatRupiah(nominal)}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="mb-8">Berdasarkan hasil pemeriksaan, barang/jasa tersebut dinyatakan telah sesuai dengan pesanan, dalam kondisi baik, dan lengkap. Demikian berita acara ini dibuat untuk dipergunakan sebagaimana mestinya.</p>
+      <div class="grid grid-cols-2 gap-4 text-center text-xs mt-8">
+        <div>
+          <p>Mengetahui,</p>
+          <p class="font-semibold">Kepala ${lembaga}</p>
+          <div class="h-16"></div>
+          <p class="font-bold underline">${kepsek}</p>
+          <p>${nipKepsek}</p>
+        </div>
+        <div>
+          <p>Tim Pemeriksa / Bendahara,</p>
+          <p class="font-semibold">&nbsp;</p>
+          <div class="h-16"></div>
+          <p class="font-bold underline">${bendahara}</p>
+          <p>${nipBendahara}</p>
+        </div>
+      </div>
+    `;
+  } else if (tipe === 'honor') {
+    area.innerHTML = `
+      ${kopSuratHTML()}
+      <div class="text-center mb-4">
+        <div class="font-bold text-base underline">DAFTAR PENERIMAAN HONORARIUM (MODEL A2)</div>
+        <div class="text-xs">No. Bukti: ${noBukti} | Tahun Anggaran: ${tahun}</div>
+      </div>
+      <p class="text-xs mb-3">Kegiatan / Keperluan: <strong>${uraian}</strong></p>
+      <table class="w-full border-collapse border border-black text-xs mb-6">
+        <thead>
+          <tr class="bg-slate-100">
+            <th class="border border-black p-2 w-8">No</th>
+            <th class="border border-black p-2 text-left">Nama Penerima</th>
+            <th class="border border-black p-2 w-28">Jabatan / Peran</th>
+            <th class="border border-black p-2 w-16 text-center">Vol</th>
+            <th class="border border-black p-2 w-24 text-right">Satuan</th>
+            <th class="border border-black p-2 w-20 text-right">PPh 21</th>
+            <th class="border border-black p-2 w-28 text-right">Diterima</th>
+            <th class="border border-black p-2 w-24 text-center">Tanda Tangan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-black p-2 text-center">1</td>
+            <td class="border border-black p-2">${penerima}</td>
+            <td class="border border-black p-2 text-center">Pelaksana</td>
+            <td class="border border-black p-2 text-center">1</td>
+            <td class="border border-black p-2 text-right">${formatRupiah(nominal)}</td>
+            <td class="border border-black p-2 text-right">Rp 0</td>
+            <td class="border border-black p-2 text-right font-semibold">${formatRupiah(nominal)}</td>
+            <td class="border border-black p-2 text-center text-slate-400">1. _______</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="font-bold bg-slate-50">
+            <td colspan="6" class="border border-black p-2 text-right">JUMLAH TOTAL</td>
+            <td class="border border-black p-2 text-right">${formatRupiah(nominal)}</td>
+            <td class="border border-black p-2"></td>
+          </tr>
+        </tfoot>
+      </table>
+      <div class="grid grid-cols-2 gap-4 text-center text-xs mt-8">
+        <div>
+          <p>Mengetahui/Menyetujui,</p>
+          <p class="font-semibold">Kepala ${lembaga}</p>
+          <div class="h-16"></div>
+          <p class="font-bold underline">${kepsek}</p>
+          <p>${nipKepsek}</p>
+        </div>
+        <div>
+          <p>${tgl}</p>
+          <p class="font-semibold">Bendahara BOS</p>
+          <div class="h-16"></div>
+          <p class="font-bold underline">${bendahara}</p>
+          <p>${nipBendahara}</p>
+        </div>
+      </div>
+    `;
+  } else if (tipe === 'sppd') {
+    area.innerHTML = `
+      ${kopSuratHTML()}
+      <div class="text-center mb-5">
+        <div class="font-bold text-base underline">SURAT TUGAS & TANDA TERIMA SPPD</div>
+        <div class="text-xs">Nomor: ${noBukti}/ST-SPPD</div>
+      </div>
+      <p class="mb-3">Kepala <strong>${lembaga}</strong> menugaskan kepada:</p>
+      <table class="w-full text-sm mb-4">
+        <tr><td class="w-44 py-1">Nama</td><td class="w-4">:</td><td class="font-bold">${penerima}</td></tr>
+        <tr><td class="py-1">Keperluan / Tujuan</td><td>:</td><td>${uraian}</td></tr>
+        <tr><td class="py-1">Tanggal Pelaksanaan</td><td>:</td><td>${tgl}</td></tr>
+        <tr><td class="py-1">Tempat Tujuan</td><td>:</td><td>${alamatToko}</td></tr>
+      </table>
+      <div class="border border-black p-4 mb-6 text-sm">
+        <div class="font-bold underline mb-2">RINCIAN BIAYA PERJALANAN DINAS (SPPD)</div>
+        <table class="w-full">
+          <tr><td class="py-1">Biaya Transport / Uang Harian (1 Paket)</td><td class="text-right font-semibold">${formatRupiah(nominal)}</td></tr>
+          <tr class="border-t border-black font-bold"><td class="pt-2">Total Diterima</td><td class="pt-2 text-right">${formatRupiah(nominal)}</td></tr>
+        </table>
+        <p class="text-xs italic mt-2">Terbilang: ${terbilang(nominal)} Rupiah.</p>
+      </div>
+      <div class="grid grid-cols-3 gap-4 text-center text-xs mt-8">
+        <div>
+          <p>Mengetahui,</p>
+          <p class="font-semibold">Kepala ${lembaga}</p>
+          <div class="h-16"></div>
+          <p class="font-bold underline">${kepsek}</p>
+          <p>${nipKepsek}</p>
+        </div>
+        <div>
+          <p>Lunas dibayar,</p>
+          <p class="font-semibold">Bendahara BOS</p>
+          <div class="h-16"></div>
+          <p class="font-bold underline">${bendahara}</p>
+          <p>${nipBendahara}</p>
+        </div>
+        <div>
+          <p>${tgl}</p>
+          <p class="font-semibold">Yang Menerima,</p>
+          <div class="h-16"></div>
+          <p class="font-bold underline">${penerima}</p>
+        </div>
+      </div>
+    `;
+  } else if (tipe === 'dokumentasi') {
+    area.innerHTML = `
+      ${kopSuratHTML()}
+      <div class="text-center mb-5">
+        <div class="font-bold text-base underline">DOKUMENTASI KEGIATAN / BUKTI FISIK SPJ</div>
+        <div class="text-xs">No. Bukti: ${noBukti} | Tanggal: ${tgl}</div>
+      </div>
+      <table class="w-full text-sm mb-6">
+        <tr><td class="w-40 py-1">Uraian Kegiatan</td><td class="w-4">:</td><td class="font-semibold">${uraian}</td></tr>
+        <tr><td class="py-1">Nilai Transaksi</td><td>:</td><td>${formatRupiah(nominal)}</td></tr>
+        <tr><td class="py-1">Penyedia / Pelaksana</td><td>:</td><td>${penerima}</td></tr>
+      </table>
+      <div class="grid grid-cols-2 gap-4 mb-8">
+        <div class="border-2 border-dashed border-slate-400 h-56 flex items-center justify-center text-xs text-slate-400">
+          Tempel Foto Bukti 1 di sini
+        </div>
+        <div class="border-2 border-dashed border-slate-400 h-56 flex items-center justify-center text-xs text-slate-400">
+          Tempel Foto Bukti 2 di sini
+        </div>
+        <div class="border-2 border-dashed border-slate-400 h-56 flex items-center justify-center text-xs text-slate-400">
+          Tempel Foto Bukti 3 di sini
+        </div>
+        <div class="border-2 border-dashed border-slate-400 h-56 flex items-center justify-center text-xs text-slate-400">
+          Tempel Foto Bukti 4 di sini
+        </div>
+      </div>
+      <div class="flex justify-end text-center text-xs mt-4">
+        <div class="w-56">
+          <p>${tgl}</p>
+          <p class="font-semibold">Mengetahui, Kepala ${lembaga}</p>
           <div class="h-16"></div>
           <p class="font-bold underline">${kepsek}</p>
           <p>${nipKepsek}</p>
