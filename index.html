@@ -6,61 +6,58 @@
   <title>SPJ BOS — RKAM & ARKAS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-   @media print {
-      body * { visibility: hidden; }
-      #spjPrintArea, #spjPrintArea * { visibility: visible; }
-      #spjPrintArea {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        padding: 0;
-        margin: 0;
-        box-shadow: none !important;
-        border: none !important;
-      }
-      .no-print { display: none !important; }
+  @media print {
+    body * { visibility: hidden; }
+    #spjPrintArea, #spjPrintArea * { visibility: visible; }
+    #spjPrintArea {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      box-shadow: none !important;
+      border: none !important;
     }
     .no-print { display: none !important; }
-    }
+  }
 
-    /* Efek hidup pada kartu dashboard */
-    .stat-card {
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .stat-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px -8px rgba(16, 185, 129, 0.22);
-    }
+  /* Efek hidup pada kartu dashboard */
+  .stat-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -8px rgba(16, 185, 129, 0.22);
+  }
 
-    /* Efek hidup pada tab menu */
-    .nav-btn {
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      border-radius: 0.75rem;
-    }
-    .nav-btn:hover {
-      background-color: #ecfdf5;
-      color: #047857;
-      transform: translateX(2px);
-    }
-    .nav-btn.active {
-      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
-      color: #ffffff !important;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
-    }
+  /* Efek hidup pada tab menu */
+  .nav-btn {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 0.75rem;
+  }
+  .nav-btn:hover {
+    background-color: #ecfdf5;
+    color: #047857;
+    transform: translateX(2px);
+  }
+  .nav-btn.active {
+    background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+  }
 
-    /* Animasi muncul halus saat pindah tab */
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .tab-panel:not(.hidden) {
-      animation: fadeSlideIn 0.3s ease-out;
-    }
-  </style>
-  </style>
+  /* Animasi muncul halus saat pindah tab */
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .tab-panel:not(.hidden) {
+    animation: fadeSlideIn 0.3s ease-out;
+  }
+</style>
 </head>
   
 <body class="bg-slate-50 text-slate-900 font-sans">
