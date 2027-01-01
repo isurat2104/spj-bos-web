@@ -74,6 +74,7 @@
         <button onclick="showTab('bank')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Buku Pembantu Bank</button>
         <button onclick="showTab('pajak')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Buku Pembantu Pajak</button>
         <button onclick="showTab('laporan')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Cetak Laporan Bulanan</button>
+        <button onclick="showTab('profil')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Profil Sekolah</button>
       </nav>
       <div class="p-3 border-t border-slate-200">
         <button onclick="logout()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50">Keluar</button>
@@ -279,6 +280,64 @@
           </div>
           <p class="text-xs text-slate-500">* Laporan PDF dan Excel otomatis menyertakan <strong>Kop Sekolah</strong> serta kolom tanda tangan <strong>Kepala Sekolah</strong> dan <strong>Bendahara BOS</strong> dari tab <code>profil_sekolah</code>.</p>
         </section>
+      <!-- PROFIL SEKOLAH -->
+        <section id="tab-profil" class="tab-content hidden">
+          <h2 class="text-xl font-bold mb-4">Profil Sekolah & Logo</h2>
+          <form id="profilForm" class="bg-white rounded-xl border border-slate-200 p-6 max-w-3xl space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lembaga / Sekolah</label>
+                <input id="pNamaLembaga" type="text" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">NSM / NPSN</label>
+                <input id="pNsmNpsn" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Lengkap</label>
+                <input id="pAlamat" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Tahun Anggaran</label>
+                <input id="pTahun" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Mode (opsional)</label>
+                <input id="pMode" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Kepala Sekolah / Madrasah</label>
+                <input id="pKepsek" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">NIP Kepala Sekolah</label>
+                <input id="pNipKepsek" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Bendahara BOS</label>
+                <input id="pBendahara" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">NIP Bendahara</label>
+                <input id="pNipBendahara" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Logo Sekolah (Upload Gambar atau Tempel URL)</label>
+                <div class="flex flex-col md:flex-row gap-3 items-start md:items-center">
+                  <img id="pLogoPreview" src="" alt="Preview Logo" class="w-16 h-16 object-contain border border-slate-200 rounded-lg bg-slate-50 p-1 hidden" />
+                  <div class="flex-1 space-y-2 w-full">
+                    <input id="pLogoFile" type="file" accept="image/*" class="text-xs" />
+                    <input id="pLogoUrl" type="text" placeholder="Atau tempel link gambar logo (https://...)" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pt-2 flex items-center gap-3">
+              <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-5 py-2 rounded-lg">Simpan Profil</button>
+              <span id="profilStatus" class="text-xs text-slate-500"></span>
+            </div>
+          </form>
+        </section>
     </main>
   </div>
 
@@ -421,6 +480,7 @@
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.getElementById('tab-' + tab).classList.remove('hidden');
       if (['bku', 'dashboard', 'kasTunai', 'bank', 'pajak', 'laporan'].includes(tab)) loadBKU();
+      if (tab === 'profil') isiFormProfil();
     }
 
     // LOAD BKU & DASHBOARD
@@ -1249,6 +1309,77 @@ function renderSPJDoc() {
    a.click();
    URL.revokeObjectURL(url);
  }
+    function isiFormProfil() {
+   const p = profilSekolah || {};
+   document.getElementById('pMode').value = p.mode || '';
+   document.getElementById('pNamaLembaga').value = p.nama_lembaga || '';
+   document.getElementById('pNsmNpsn').value = p.nsm_npsn || '';
+   document.getElementById('pAlamat').value = p.alamat || '';
+   document.getElementById('pTahun').value = p.tahun_anggaran || '';
+   document.getElementById('pKepsek').value = p.kepsek || '';
+   document.getElementById('pNipKepsek').value = p.nip_kepsek || '';
+   document.getElementById('pBendahara').value = p.bendahara || '';
+   document.getElementById('pNipBendahara').value = p.nip_bendahara || '';
+   document.getElementById('pLogoUrl').value = p.logo_url || '';
+
+   const img = document.getElementById('pLogoPreview');
+   if (p.logo_url) {
+     img.src = p.logo_url;
+     img.classList.remove('hidden');
+   } else {
+     img.classList.add('hidden');
+   }
+ }
+
+ document.getElementById('pLogoFile').addEventListener('change', (e) => {
+   const file = e.target.files[0];
+   if (!file) return;
+   const reader = new FileReader();
+   reader.onload = (ev) => {
+     document.getElementById('pLogoUrl').value = ev.target.result;
+     const img = document.getElementById('pLogoPreview');
+     img.src = ev.target.result;
+     img.classList.remove('hidden');
+   };
+   reader.readAsDataURL(file);
+ });
+
+ document.getElementById('profilForm').addEventListener('submit', async (e) => {
+   e.preventDefault();
+   const status = document.getElementById('profilStatus');
+   status.innerText = 'Menyimpan...';
+
+   const payload = {
+     action: 'saveProfil',
+     mode: document.getElementById('pMode').value,
+     nama_lembaga: document.getElementById('pNamaLembaga').value,
+     nsm_npsn: document.getElementById('pNsmNpsn').value,
+     alamat: document.getElementById('pAlamat').value,
+     tahun_anggaran: document.getElementById('pTahun').value,
+     kepsek: document.getElementById('pKepsek').value,
+     nip_kepsek: document.getElementById('pNipKepsek').value,
+     bendahara: document.getElementById('pBendahara').value,
+     nip_bendahara: document.getElementById('pNipBendahara').value,
+     logo_url: document.getElementById('pLogoUrl').value
+   };
+
+   try {
+     const res = await fetch(WEB_APP_URL, {
+       method: 'POST',
+       body: JSON.stringify(payload)
+     });
+     const json = await res.json();
+     if (json.status === 'success') {
+       profilSekolah = { ...payload };
+       status.innerText = 'Tersimpan!';
+       setTimeout(() => status.innerText = '', 2500);
+     } else {
+       status.innerText = 'Gagal: ' + (json.message || 'error');
+     }
+   } catch (err) {
+     status.innerText = 'Error jaringan.';
+   }
+ });
 
 // Panggil loadProfil() saat halaman berhasil login / dimuat
 loadProfil();
