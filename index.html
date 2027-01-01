@@ -72,7 +72,8 @@
         <button onclick="showTab('bku')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Buku Kas Umum (BKU)</button>
         <button onclick="showTab('kasTunai')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Buku Kas Tunai</button>
         <button onclick="showTab('bank')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Buku Pembantu Bank</button>
-        <button onclick="showTab('pajak')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Buku Pembantu Pajak</button>                                                                                                                                                         
+        <button onclick="showTab('pajak')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Buku Pembantu Pajak</button>
+        <button onclick="showTab('laporan')" class="nav-btn w-full text-left px-3 py-2 rounded-lg font-medium hover:bg-emerald-50 text-slate-700">Cetak Laporan Bulanan</button>
       </nav>
       <div class="p-3 border-t border-slate-200">
         <button onclick="logout()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50">Keluar</button>
@@ -234,6 +235,50 @@
             </table>
           </div>
         </section>
+      <!-- CETAK LAPORAN BULANAN -->
+        <section id="tab-laporan" class="tab-content hidden">
+          <h2 class="text-xl font-bold mb-4">Cetak Laporan Per Bulan</h2>
+          <div class="bg-white rounded-xl border border-slate-200 p-5 mb-5">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Buku</label>
+                <select id="lapBuku" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                  <option value="bku">Buku Kas Umum (BKU)</option>
+                  <option value="tunai">Buku Kas Tunai</option>
+                  <option value="bank">Buku Pembantu Bank</option>
+                  <option value="pajak">Buku Pembantu Pajak</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Bulan</label>
+                <select id="lapBulan" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                  <option value="all">Semua Bulan</option>
+                  <option value="01">Januari</option>
+                  <option value="02">Februari</option>
+                  <option value="03">Maret</option>
+                  <option value="04">April</option>
+                  <option value="05">Mei</option>
+                  <option value="06">Juni</option>
+                  <option value="07">Juli</option>
+                  <option value="08">Agustus</option>
+                  <option value="09">September</option>
+                  <option value="10">Oktober</option>
+                  <option value="11">November</option>
+                  <option value="12">Desember</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Tahun</label>
+                <input id="lapTahun" type="number" value="2026" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div class="flex gap-2">
+                <button onclick="cetakLaporanPDF()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-3 py-2 rounded-lg">Cetak / PDF</button>
+                <button onclick="exportLaporanExcel()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-3 py-2 rounded-lg">Excel (.xls)</button>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500">* Laporan PDF dan Excel otomatis menyertakan <strong>Kop Sekolah</strong> serta kolom tanda tangan <strong>Kepala Sekolah</strong> dan <strong>Bendahara BOS</strong> dari tab <code>profil_sekolah</code>.</p>
+        </section>
     </main>
   </div>
 
@@ -375,7 +420,7 @@
     function showTab(tab) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.getElementById('tab-' + tab).classList.remove('hidden');
-      if (['bku', 'dashboard', 'kasTunai', 'bank', 'pajak'].includes(tab)) loadBKU();
+      if (['bku', 'dashboard', 'kasTunai', 'bank', 'pajak', 'laporan'].includes(tab)) loadBKU();
     }
 
     // LOAD BKU & DASHBOARD
@@ -1023,6 +1068,187 @@ function renderSPJDoc() {
     `;
   }
 }
+
+    function getFilteredLaporan() {
+   const buku = document.getElementById('lapBuku').value;
+   const bulan = document.getElementById('lapBulan').value;
+   const tahun = String(document.getElementById('lapTahun').value || '').trim();
+
+   const namaBulanMap = {
+     all: 'SEMUA BULAN', '01': 'JANUARI', '02': 'FEBRUARI', '03': 'MARET', '04': 'APRIL',
+     '05': 'MEI', '06': 'JUNI', '07': 'JULI', '08': 'AGUSTUS',
+     '09': 'SEPTEMBER', '10': 'OKTOBER', '11': 'NOVEMBER', '12': 'DESEMBER'
+   };
+   const judulMap = {
+     bku: 'BUKU KAS UMUM (BKU)',
+     tunai: 'BUKU KAS TUNAI',
+     bank: 'BUKU PEMBANTU BANK',
+     pajak: 'BUKU PEMBANTU PAJAK'
+   };
+
+   const rows = bkuData.filter((r) => {
+     const tgl = String(r.tanggal || '').slice(0, 10);
+     const matchThn = !tahun || tgl.startsWith(tahun);
+     const matchBln = bulan === 'all' || tgl.slice(5, 7) === bulan;
+     if (!matchThn || !matchBln) return false;
+
+     const metode = String(r.metode || '').trim().toLowerCase();
+     if (buku === 'tunai') return metode === 'tunai';
+     if (buku === 'bank') return metode === 'bank' || metode === 'transfer';
+     if (buku === 'pajak') {
+       const jns = String(r.jenis_pajak || '').trim();
+       const nomP = Number(r.nominal_pajak) || 0;
+       return (jns && jns !== '-') || nomP > 0;
+     }
+     return true;
+   });
+
+   return {
+     buku,
+     judul: judulMap[buku],
+     periode: `${namaBulanMap[bulan] || bulan} ${tahun}`,
+     rows
+   };
+ }
+
+ function buildLaporanHTML(data) {
+   const p = profilSekolah || {};
+   const lembaga = p.nama_lembaga || 'NAMA SEKOLAH';
+   const kepsek = p.nama_kepsek || 'Nama Kepala Sekolah';
+   const nipKepsek = p.nip_kepsek ? `NIP. ${p.nip_kepsek}` : '';
+   const bendahara = p.nama_bendahara || 'Nama Bendahara';
+   const nipBendahara = p.nip_bendahara ? `NIP. ${p.nip_bendahara}` : '';
+
+   let isiTabel = '';
+   if (data.buku === 'pajak') {
+     let totalPajak = 0;
+     const body = data.rows.map((r, i) => {
+       const np = Number(r.nominal_pajak) || 0;
+       totalPajak += np;
+       return `
+         <tr>
+           <td style="border:1px solid #000;padding:6px;text-align:center;">${i + 1}</td>
+           <td style="border:1px solid #000;padding:6px;">${String(r.tanggal || '').slice(0, 10)}</td>
+           <td style="border:1px solid #000;padding:6px;">${r.no_bukti_bku || '-'}</td>
+           <td style="border:1px solid #000;padding:6px;">${r.uraian || '-'}</td>
+           <td style="border:1px solid #000;padding:6px;text-align:center;">${r.jenis_pajak || 'Pajak'}</td>
+           <td style="border:1px solid #000;padding:6px;text-align:right;">${formatRp(np)}</td>
+         </tr>`;
+     }).join('') || `<tr><td colspan="6" style="border:1px solid #000;padding:12px;text-align:center;">Tidak ada data pada periode ini.</td></tr>`;
+
+     isiTabel = `
+       <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:20px;">
+         <thead>
+           <tr style="background:#f1f5f9;">
+             <th style="border:1px solid #000;padding:6px;">No</th>
+             <th style="border:1px solid #000;padding:6px;">Tanggal</th>
+             <th style="border:1px solid #000;padding:6px;">No. Bukti</th>
+             <th style="border:1px solid #000;padding:6px;">Uraian Transaksi</th>
+             <th style="border:1px solid #000;padding:6px;">Jenis Pajak</th>
+             <th style="border:1px solid #000;padding:6px;text-align:right;">Nilai Pajak</th>
+           </tr>
+         </thead>
+         <tbody>${body}</tbody>
+         <tfoot>
+           <tr style="font-weight:bold;background:#f8fafc;">
+             <td colspan="5" style="border:1px solid #000;padding:6px;text-align:right;">TOTAL PAJAK</td>
+             <td style="border:1px solid #000;padding:6px;text-align:right;">${formatRp(totalPajak)}</td>
+           </tr>
+         </tfoot>
+       </table>`;
+   } else {
+     let saldo = 0, tMasuk = 0, tKeluar = 0;
+     const body = data.rows.map((r, i) => {
+       const nom = Number(r.nominal) || 0;
+       const isMasuk = String(r.jenis || '').trim().toLowerCase() === 'penerimaan';
+       if (isMasuk) { saldo += nom; tMasuk += nom; } else { saldo -= nom; tKeluar += nom; }
+       return `
+         <tr>
+           <td style="border:1px solid #000;padding:6px;text-align:center;">${i + 1}</td>
+           <td style="border:1px solid #000;padding:6px;">${String(r.tanggal || '').slice(0, 10)}</td>
+           <td style="border:1px solid #000;padding:6px;">${r.no_bukti_bku || '-'}</td>
+           <td style="border:1px solid #000;padding:6px;">${r.uraian || '-'}</td>
+           <td style="border:1px solid #000;padding:6px;text-align:right;">${isMasuk ? formatRp(nom) : '-'}</td>
+           <td style="border:1px solid #000;padding:6px;text-align:right;">${!isMasuk ? formatRp(nom) : '-'}</td>
+           <td style="border:1px solid #000;padding:6px;text-align:right;">${formatRp(saldo)}</td>
+         </tr>`;
+     }).join('') || `<tr><td colspan="7" style="border:1px solid #000;padding:12px;text-align:center;">Tidak ada data pada periode ini.</td></tr>`;
+
+     isiTabel = `
+       <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:20px;">
+         <thead>
+           <tr style="background:#f1f5f9;">
+             <th style="border:1px solid #000;padding:6px;">No</th>
+             <th style="border:1px solid #000;padding:6px;">Tanggal</th>
+             <th style="border:1px solid #000;padding:6px;">No. Bukti</th>
+             <th style="border:1px solid #000;padding:6px;">Uraian</th>
+             <th style="border:1px solid #000;padding:6px;text-align:right;">Debit (Masuk)</th>
+             <th style="border:1px solid #000;padding:6px;text-align:right;">Kredit (Keluar)</th>
+             <th style="border:1px solid #000;padding:6px;text-align:right;">Saldo</th>
+           </tr>
+         </thead>
+         <tbody>${body}</tbody>
+         <tfoot>
+           <tr style="font-weight:bold;background:#f8fafc;">
+             <td colspan="4" style="border:1px solid #000;padding:6px;text-align:right;">JUMLAH</td>
+             <td style="border:1px solid #000;padding:6px;text-align:right;">${formatRp(tMasuk)}</td>
+             <td style="border:1px solid #000;padding:6px;text-align:right;">${formatRp(tKeluar)}</td>
+             <td style="border:1px solid #000;padding:6px;text-align:right;">${formatRp(saldo)}</td>
+           </tr>
+         </tfoot>
+       </table>`;
+   }
+
+   return `
+     <div style="text-align:center;margin-bottom:16px;">
+       <div style="font-weight:bold;font-size:16px;">${lembaga}</div>
+       <div style="font-size:12px;">NSM/NPSN: ${p.npsn || '-'} | ${p.alamat_lembaga || ''}</div>
+       <hr style="border:1.5px solid #000;margin:8px 0;" />
+       <div style="font-weight:bold;font-size:15px;text-decoration:underline;margin-top:8px;">${data.judul}</div>
+       <div style="font-size:12px;">Periode: ${data.periode}</div>
+     </div>
+     ${isiTabel}
+     <table style="width:100%;text-align:center;font-size:12px;margin-top:28px;">
+       <tr>
+         <td style="width:50%;">
+           Mengetahui / Menyetujui,<br/>
+           <strong>Kepala ${lembaga}</strong><br/><br/><br/><br/>
+           <span style="font-weight:bold;text-decoration:underline;">${kepsek}</span><br/>
+           ${nipKepsek}
+         </td>
+         <td style="width:50%;">
+           Dibuat oleh,<br/>
+           <strong>Bendahara BOS</strong><br/><br/><br/><br/>
+           <span style="font-weight:bold;text-decoration:underline;">${bendahara}</span><br/>
+           ${nipBendahara}
+         </td>
+       </tr>
+     </table>
+   `;
+ }
+
+ function cetakLaporanPDF() {
+   const data = getFilteredLaporan();
+   const area = document.getElementById('spjPrintArea');
+   area.innerHTML = buildLaporanHTML(data);
+   document.getElementById('modalSPJ').classList.remove('hidden');
+ }
+
+ function exportLaporanExcel() {
+   const data = getFilteredLaporan();
+   const html = `
+     <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+     <head><meta charset="UTF-8"></head>
+     <body>${buildLaporanHTML(data)}</body>
+     </html>`;
+   const blob = new Blob([html], { type: 'application/vnd.ms-excel' });
+   const url = URL.createObjectURL(blob);
+   const a = document.createElement('a');
+   a.href = url;
+   a.download = `${data.buku}_${data.periode.replace(/\s+/g, '_')}.xls`;
+   a.click();
+   URL.revokeObjectURL(url);
+ }
 
 // Panggil loadProfil() saat halaman berhasil login / dimuat
 loadProfil();
