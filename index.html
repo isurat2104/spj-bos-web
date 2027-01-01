@@ -716,15 +716,16 @@ const res = await fetch(`${WEB_APP_URL}?action=getBKU&npsn=${npsn}`);
 let activeTrx = null;
 
 // Ambil data profil_sekolah saat aplikasi dibuka
-async function loadProfil() {
-  try {
+  async function loadProfil() {
+    try {
       const npsn = (currentUser && currentUser.npsn) ? encodeURIComponent(currentUser.npsn) : '';
       const res = await fetch(`${WEB_APP_URL}?action=getProfil&npsn=${npsn}`);
       const json = await res.json();
-    } catch (e) { console.error('Gagal muat profil:', e); }
-  } catch (e) { console.error('Gagal muat profil:', e); }
-}
-
+    } catch (e) {
+      console.error('Gagal muat profil:', e);
+    }
+  }
+    
 // Ubah angka ke teks Terbilang Rupiah
 function terbilang(n) {
   const angka = ["", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan", "Sepuluh", "Sebelas"];
