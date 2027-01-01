@@ -718,11 +718,10 @@ let activeTrx = null;
 // Ambil data profil_sekolah saat aplikasi dibuka
 async function loadProfil() {
   try {
-    const res = await fetch(`${WEB_APP_URL}?action=getProfil`);
-    const json = await res.json();
-    const npsn = (currentUser && currentUser.npsn) ? encodeURIComponent(currentUser.npsn) : '';
-const res = await fetch(`${WEB_APP_URL}?action=getProfil&npsn=${npsn}`);
-    }
+      const npsn = (currentUser && currentUser.npsn) ? encodeURIComponent(currentUser.npsn) : '';
+      const res = await fetch(`${WEB_APP_URL}?action=getProfil&npsn=${npsn}`);
+      const json = await res.json();
+    } catch (e) { console.error('Gagal muat profil:', e); }
   } catch (e) { console.error('Gagal muat profil:', e); }
 }
 
