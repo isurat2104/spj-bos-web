@@ -287,6 +287,54 @@
             </div>
           </div>
         </section>
+      <!-- TAB: INPUT TRANSAKSI -->
+      <section id="tab-input" class="tab-content hidden space-y-6">
+        <h1 class="text-2xl font-bold">Input Transaksi Baru</h1>
+        <form id="trxForm" class="bg-white p-6 rounded-xl border border-slate-200 max-w-2xl space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium mb-1">Tanggal</label>
+              <input type="date" id="trxTanggal" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">No. Bukti BKU</label>
+              <input type="text" id="trxNoBukti" required placeholder="001/BOS/I/2027" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Jenis Transaksi</label>
+              <select id="trxJenis" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+                <option value="Pengeluaran">Pengeluaran</option>
+                <option value="Penerimaan">Penerimaan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Metode Bayar</label>
+              <select id="trxMetode" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+                <option value="Tunai">Tunai (Kas)</option>
+                <option value="Bank">Non-Tunai (Bank)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Uraian Transaksi</label>
+            <textarea id="trxUraian" required rows="2" placeholder="Contoh: Pembelian ATK keperluan ASAS" class="w-full px-3 py-2 border border-slate-300 rounded-lg"></textarea>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium mb-1">Nominal (Rp)</label>
+              <input type="number" id="trxNominal" required min="0" placeholder="1500000" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Penerima / Toko / Penyedia</label>
+              <input type="text" id="trxPenerima" required placeholder="Toko Berkah ATK" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+          </div>
+          <div id="trxMsg" class="hidden text-sm p-3 rounded-lg"></div>
+          <button type="submit" id="btnSimpanTrx" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-lg">
+            Simpan ke BKU
+          </button>
+        </form>
+      </section>
 
       <!-- TAB: BKU -->
       <section id="tab-bku" class="tab-content hidden space-y-4">
